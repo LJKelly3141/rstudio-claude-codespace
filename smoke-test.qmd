@@ -1,0 +1,87 @@
+---
+title: "Does this environment work?"
+format:
+  html:
+    embed-resources: true
+    toc: false
+execute:
+  warning: false
+  message: false
+---
+
+Click **Render** in the toolbar above. If a document appears with a plot in it,
+everything you need for this course is installed and working.
+
+That is the whole point of this file. Once it has rendered, you can delete it.
+
+## What machine am I on?
+
+```{r}
+#| label: versions
+data.frame(
+  item  = c("R version", "Platform", "Operating system", "Working directory"),
+  value = c(
+    R.version.string,
+    R.version$platform,
+    Sys.info()[["sysname"]],
+    getwd()
+  )
+)
+```
+
+If you ever email your instructor about something not working, include the
+output of this chunk. It answers most of the first round of questions.
+
+## Where do R packages get installed?
+
+```{r}
+#| label: libpaths
+.libPaths()
+```
+
+The first path should be `/workspaces/.R-library`. That directory survives a
+container rebuild, which means any package you install yourself stays installed.
+If it is missing from this list, tell your instructor, because packages you add
+would then disappear the next time the container is rebuilt.
+
+## Do the packages load?
+
+```{r}
+#| label: packages
+library(tidyverse)
+library(knitr)
+
+cat("tidyverse and knitr loaded\n")
+```
+
+## Does plotting work?
+
+```{r}
+#| label: plot
+#| fig-height: 3.5
+#| fig-alt: "Scatter plot of Old Faithful eruption durations against waiting time between eruptions, showing two distinct clusters."
+ggplot(faithful, aes(x = waiting, y = eruptions)) +
+  geom_point(alpha = 0.6) +
+  labs(
+    title = "Old Faithful eruptions",
+    x = "Waiting time between eruptions (minutes)",
+    y = "Eruption duration (minutes)"
+  ) +
+  theme_minimal()
+```
+
+The data here is `faithful`, which ships with R itself. It has nothing to do with
+the course. It is here because it draws a recognisable picture in one line.
+
+## Everything works
+
+If you can read this page and see the plot above, then R, Quarto, RStudio and the
+graphics stack are all working.
+
+Two things this page did not test, because they need you to type something:
+
+- In the Terminal, run `claude` to start Claude Code and sign in.
+- In the Terminal, run `git status` to confirm Git can see your files.
+
+**You can delete this file now.** In the Files pane, tick the box next to
+`smoke-test.qmd`, then click Delete.

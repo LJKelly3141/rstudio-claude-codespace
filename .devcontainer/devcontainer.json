@@ -1,0 +1,88 @@
+{
+	"name": "R, RStudio Server and Claude Code",
+
+	// There is deliberately no "image" and no "build" key.
+	//
+	// GitHub does not charge storage for containers built from the default dev
+	// container image, and adding Features does not change that. Naming any
+	// image here makes the configuration "custom", and the whole container then
+	// counts against the student's monthly GB-month allowance.
+	//
+	// https://docs.github.com/en/codespaces/troubleshooting/troubleshooting-included-usage
+	//
+	// To confirm a codespace got the free path, run `devcontainer-info` in its
+	// terminal and look for "Definition ID: universal".
+
+	"features": {
+		// magick is the one R package here that fails with a compiler error
+		// rather than a missing-package error, so its system library is
+		// installed up front instead of being discovered by a failed build.
+		"ghcr.io/rocker-org/devcontainer-features/apt-packages:1": {
+			"packages": "libmagick++-dev"
+		},
+
+		// Latest R via apt. installRMarkdown is required for Quarto.
+		"ghcr.io/rocker-org/devcontainer-features/r-apt:0": {
+			"installRMarkdown": true
+		},
+
+		// singleUser defaults to true, which writes /etc/rstudio/rserver.conf
+		// with server-user set and auth-none=1. RStudio therefore has NO login
+		// of its own. What protects it is port 8787 staying Private. See README.
+		"ghcr.io/rocker-org/devcontainer-features/rstudio-server:0": {},
+
+		// installTinyTex stays off. It is only needed for PDF output and costs
+		// build time on every codespace. Set it to true if a course adds a PDF
+		// assignment.
+		"ghcr.io/rocker-org/devcontainer-features/quarto-cli:1": {},
+
+		// This list is measured from the course textbook, not assumed. The
+		// command that regenerates it is in the README, under "Adding R
+		// packages". installSystemRequirements lets pak resolve system
+		// dependencies rather than us guessing them.
+		"ghcr.io/rocker-org/devcontainer-features/r-packages:1": {
+			"packages": "tidyverse,quarto,knitr,rmarkdown,here,janitor,scales,patchwork,flextable,gt,AER,agridat,AmesHousing,broom,car,caret,data.table,DescTools,FeatureHashing,gridExtra,huxtable,ISLR2,jtools,Lahman,lmtest,magick,MASS,nycflights13,openxlsx,pacman,plotly,pROC,psych,readxl,reshape,sandwich,writexl",
+			"installSystemRequirements": true
+		},
+
+		// Installs Node itself when the base image does not provide it. If the
+		// build ever stops with "Failed to install Node.js and npm", add
+		// "ghcr.io/devcontainers/features/node:1": {} ABOVE this line.
+		"ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+	},
+
+	"forwardPorts": [8787],
+
+	"portsAttributes": {
+		"8787": {
+			"label": "RStudio IDE",
+			"onAutoForward": "notify"
+		}
+	},
+
+	// Both paths live under /workspaces, which is the only directory that
+	// survives a container rebuild. Both are siblings of the repository clone
+	// rather than inside it, so neither can be committed by accident.
+	//
+	//   .claude-config  keeps the student signed in to Claude across a rebuild
+	//   .R-library      keeps packages the student installs themselves
+	"containerEnv": {
+		"CLAUDE_CONFIG_DIR": "/workspaces/.claude-config",
+		"R_LIBS_USER": "/workspaces/.R-library"
+	},
+
+	"postCreateCommand": "mkdir -p /workspaces/.claude-config /workspaces/.R-library",
+
+	// This is the pattern the rstudio-server Feature's own README publishes.
+	// If RStudio is missing after a stop and restart, move this to
+	// "postStartCommand" and test again.
+	"postAttachCommand": {
+		"rstudio-start": "rserver"
+	},
+
+	// A minimum, not a request. Stating more would silently push students onto
+	// a 4-core machine, which burns their compute allowance twice as fast.
+	"hostRequirements": {
+		"cpus": 2
+	}
+}

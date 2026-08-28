@@ -1,0 +1,27 @@
+# R
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Rapp.history
+
+# Quarto and knitr working directories.
+# Rendered .html and .pdf are NOT ignored. A blanket *.html rule makes a
+# student's own rendered work vanish from `git status` with no explanation,
+# which is a worse problem than a committed output file.
+/.quarto/
+*_files/
+*_cache/
+/_site/
+/smoke-test.html
+
+# Claude Code and the persistent R library.
+# Neither should ever be inside the repository, but if someone moves them
+# here by mistake, this stops credentials and a package tree being pushed.
+.claude-config/
+.R-library/
+.claude/
+
+# OS noise
+.DS_Store
+Thumbs.db
