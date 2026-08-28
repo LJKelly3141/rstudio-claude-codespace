@@ -14,11 +14,22 @@
 	// terminal and look for "Definition ID: universal".
 
 	"features": {
-		// magick is the one R package here that fails with a compiler error
-		// rather than a missing-package error, so its system library is
-		// installed up front instead of being discovered by a failed build.
+		// The default Codespaces image ships gcc but NOT a Fortran compiler and
+		// NOT BLAS/LAPACK. Confirmed by a real failed build on 2026-08-28:
+		//
+		//   /usr/bin/ld: cannot find -lblas: No such file or directory
+		//   /usr/bin/ld: cannot find -lgfortran: No such file or directory
+		//   ERROR: compilation failed for package 'fracdiff'
+		//
+		// Any R package carrying Fortran fails to link without these. Rocker
+		// images include them, which is the hidden cost of preferring the
+		// default image for its free storage. Three packages of apt is a
+		// cheaper price than a billed container.
+		//
+		// libmagick++-dev is here for the same class of reason: magick fails
+		// with a compiler error rather than a readable one.
 		"ghcr.io/rocker-org/devcontainer-features/apt-packages:1": {
-			"packages": "libmagick++-dev"
+			"packages": "gfortran,libblas-dev,liblapack-dev,libmagick++-dev"
 		},
 
 		// Latest R via apt. installRMarkdown is required for Quarto.
