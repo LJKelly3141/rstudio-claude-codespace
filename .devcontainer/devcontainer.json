@@ -78,10 +78,17 @@
 
 	"forwardPorts": [8787],
 
+	// onAutoForward "openBrowser" opens RStudio in its own tab as soon as the
+	// port is forwarded, so a student does not have to find the Ports panel.
+	//
+	// This does NOT replace VS Code. Codespaces always brings up its editor
+	// front end and there is no setting that makes RStudio the editor. The
+	// student sees VS Code appear and then RStudio open beside it. Telling them
+	// to bookmark the RStudio tab is the rest of the answer.
 	"portsAttributes": {
 		"8787": {
 			"label": "RStudio IDE",
-			"onAutoForward": "notify"
+			"onAutoForward": "openBrowser"
 		}
 	},
 

@@ -73,21 +73,44 @@ packages. You only wait this long once.
 
 ### 3. Open RStudio
 
-When the build finishes, find the **PORTS** tab, next to the terminal at the
-bottom of the window.
+**RStudio should open by itself in a new tab.** There is no password. That is
+expected, and the next section explains why.
 
-You should see a row labelled **RStudio IDE** on port **8787**. Hover over the
-"Forwarded Address" and click the globe icon, **Open in Browser**.
+Two things to know before that happens:
 
-RStudio opens in a new tab. There is no password. That is expected, and the next
-section explains why.
+**You will see VS Code first, and that is normal.** GitHub always opens its own
+editor when a codespace starts. There is no way to change that. RStudio opens
+beside it, in its own tab. You can ignore the VS Code window, or keep it for the
+Terminal, which is where you run Claude Code.
 
-**If port 8787 is not there:**
+**Bookmark the RStudio tab.** Its address looks like
+`https://something-8787.app.github.dev`, and it keeps working for as long as that
+codespace exists. Next time, start the codespace first, then use your bookmark.
+The bookmark alone will not wake a stopped codespace.
 
-- Wait. If the build is still running, it has not started yet.
-- Look in the **PORTS** tab, not the terminal.
-- Still missing? Open the Command Palette with `Ctrl/Cmd + Shift + P`, type
-  "Rebuild", and choose **Codespaces: Rebuild Container**.
+**If RStudio does not open:**
+
+- Wait. If the build is still running, nothing is listening yet. **The first
+  build takes half an hour or more.** See "How long the first build takes" below.
+- Your browser may have blocked the pop-up. Look for a blocked-popup icon in the
+  address bar.
+- Open it by hand: find the **PORTS** tab next to the terminal at the bottom,
+  find the row labelled **RStudio IDE** on port **8787**, and click the globe
+  icon, **Open in Browser**.
+- If port 8787 is not listed at all, open the Command Palette with
+  `Ctrl/Cmd + Shift + P`, type "Rebuild", and choose
+  **Codespaces: Rebuild Container**.
+
+### How long the first build takes
+
+**Between half an hour and three quarters of an hour.** This is measured, not a
+guess, and it is the worst part of using this environment.
+
+The machine is compiling about forty R packages from source. There is no useful
+progress bar. It is not stuck.
+
+Start it well before you need it. Once built, opening it again takes seconds, and
+you only pay this cost once unless you rebuild the container.
 
 ### 4. Leave port 8787 set to Private
 
