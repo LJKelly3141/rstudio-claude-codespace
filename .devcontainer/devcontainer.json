@@ -40,8 +40,22 @@
 		// command that regenerates it is in the README, under "Adding R
 		// packages". installSystemRequirements lets pak resolve system
 		// dependencies rather than us guessing them.
+		//
+		// Two packages the textbook uses are deliberately NOT here, both
+		// confirmed against a real failed build on 2026-08-28:
+		//
+		//   MASS            ships with R as a "recommended" package. Asking pak
+		//                   to install it produces "MASS: dependency conflict"
+		//                   and fails the whole build. It is already available.
+		//
+		//   FeatureHashing  archived on CRAN 2025-01-19, "as issues were not
+		//                   corrected in time", and absent from the current
+		//                   source index. pak reports "Can't find package called
+		//                   FeatureHashing". It cannot be installed here, or on
+		//                   a student's own laptop. The textbook needs to stop
+		//                   using it.
 		"ghcr.io/rocker-org/devcontainer-features/r-packages:1": {
-			"packages": "tidyverse,quarto,knitr,rmarkdown,here,janitor,scales,patchwork,flextable,gt,AER,agridat,AmesHousing,broom,car,caret,data.table,DescTools,FeatureHashing,gridExtra,huxtable,ISLR2,jtools,Lahman,lmtest,magick,MASS,nycflights13,openxlsx,pacman,plotly,pROC,psych,readxl,reshape,sandwich,writexl",
+			"packages": "tidyverse,quarto,knitr,rmarkdown,here,janitor,scales,patchwork,flextable,gt,AER,agridat,AmesHousing,broom,car,caret,data.table,DescTools,gridExtra,huxtable,ISLR2,jtools,Lahman,lmtest,magick,nycflights13,openxlsx,pacman,plotly,pROC,psych,readxl,reshape,sandwich,writexl",
 			"installSystemRequirements": true
 		},
 
