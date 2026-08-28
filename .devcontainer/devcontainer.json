@@ -98,12 +98,19 @@
 
 	"postCreateCommand": "mkdir -p /workspaces/.claude-config /workspaces/.R-library",
 
-	// This is the pattern the rstudio-server Feature's own README publishes.
-	// If RStudio is missing after a stop and restart, move this to
-	// "postStartCommand" and test again.
-	"postAttachCommand": {
-		"rstudio-start": "rserver"
-	},
+	// The rstudio-server Feature's own README publishes this as
+	// "postAttachCommand": {"rstudio-start": "rserver"}. That was tried first
+	// and does not work here: postAttachCommand only fires when a client
+	// attaches, so on a real build RStudio was not running and nothing was
+	// listening on 8787.
+	//
+	// postStartCommand runs on every container start: create, restart and
+	// rebuild alike. `rstudio-server start` is the service wrapper, which
+	// returns immediately rather than holding the terminal, so it cannot stall
+	// startup the way a foreground `rserver` could.
+	//
+	// Verified live 2026-08-28: exits 0, binds 8787, HTTP 302.
+	"postStartCommand": "sudo rstudio-server start",
 
 	// A minimum, not a request. Stating more would silently push students onto
 	// a 4-core machine, which burns their compute allowance twice as fast.
