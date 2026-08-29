@@ -9,8 +9,9 @@ execute:
   message: false
 ---
 
-Click **Render** in the toolbar above. If a document appears with a plot in it,
-everything you need for this course is installed and working.
+Click **Preview** in the toolbar above, or press `Ctrl/Cmd + Shift + K`. If a
+document appears with a plot in it, everything you need for this course is
+installed and working.
 
 That is the whole point of this file. Once it has rendered, you can delete it.
 
@@ -75,13 +76,13 @@ the course. It is here because it draws a recognisable picture in one line.
 
 ## Everything works
 
-If you can read this page and see the plot above, then R, Quarto, RStudio and the
-graphics stack are all working.
+If you can read this page and see the plot above, then R, Quarto and the graphics
+stack are all working.
 
 Two things this page did not test, because they need you to type something:
 
 - In the Terminal, run `claude` to start Claude Code and sign in.
 - In the Terminal, run `git status` to confirm Git can see your files.
 
-**You can delete this file now.** In the Files pane, tick the box next to
-`smoke-test.qmd`, then click Delete.
+**You can delete this file now.** Right-click `smoke-test.qmd` in the Explorer on
+the left and choose Delete.

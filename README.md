@@ -1,8 +1,8 @@
-# R, RStudio Server and Claude Code, in a browser
+# R, Quarto and Claude Code, in a browser
 
 A GitHub Codespaces environment that gives you a full Linux machine running R,
-RStudio Server, Quarto, Git and Claude Code, reached entirely through a browser.
-You install nothing on your own computer.
+Quarto, Git and Claude Code, reached entirely through a browser. You install
+nothing on your own computer.
 
 It exists for students whose own machine cannot run the software: a Chromebook, a
 tablet, a locked-down work laptop, or a computer that IT will not let you install
@@ -10,13 +10,10 @@ on.
 
 > **This is the generic base repository.**
 >
-> If you are a student, you are probably in the wrong place. Use the link your
-> instructor gave you for your course, which points at a copy of this repository
-> set up for that course's packages. Starting here will work, but you will be
-> missing whatever your course adds.
+> If you are a student, use the link your instructor gave you for your course,
+> which points at a copy of this repository set up for that course's packages.
 >
-> If you are an instructor setting up a course, see
-> [For instructors](#for-instructors) at the bottom.
+> If you are an instructor, see [For instructors](#for-instructors) at the bottom.
 
 ---
 
@@ -29,113 +26,110 @@ A Linux computer in the cloud, running:
 | | |
 |---|---|
 | **R** | the statistical language your analysis runs in |
-| **RStudio Server** | the same RStudio you would install locally, in a browser tab |
+| **VS Code** | the editor, which opens automatically |
 | **Quarto** | for rendering documents |
-| **Git** | for version control, already connected to your repository |
+| **Git** | already signed in to your GitHub account |
 | **Claude Code** | the AI coding agent, in the terminal |
 
-RStudio and Claude Code work on **the same files**. There is one copy of
-everything, and both tools see it.
+You work in one window. VS Code is the editor, and Claude Code runs in the
+terminal at the bottom of it. Both see the same files.
+
+**This environment does not include RStudio.** If your course material shows
+RStudio, the R code is identical; only the buttons differ.
 
 ## Before you start
 
-You need three things:
-
-1. **A GitHub account.** Free is enough to begin. If you are a student at an
-   accredited school, apply for [GitHub Education](https://github.com/settings/education/benefits)
-   as well, which increases the free monthly allowance.
-2. **A Claude subscription of your own.** Claude Code requires a paid plan; the
-   free plan will not work. Your course syllabus has the details and the cost.
-3. **A browser.** That is the whole list of software you install.
+1. **A GitHub account.** Free is enough. If you are a student at an accredited
+   school, also apply for [GitHub Education](https://github.com/settings/education/benefits),
+   which raises your monthly allowance.
+2. **A Claude subscription of your own.** Claude Code requires a paid plan. Your
+   syllabus has the details and the cost.
+3. **A browser.** That is the entire list of software you install.
 
 ## Getting started
 
 ### 1. Make your own copy
 
 At the top of this repository, click **Use this template**, then
-**Create a new repository**.
+**Create a new repository**. In the **Owner** dropdown choose **your own
+account**, name it, and create it.
 
-In the **Owner** dropdown, choose **your own account**. Give it a name. Create it.
+> Do not use "Open in a codespace" from that menu. It skips creating a
+> repository, and you would have nowhere to save your work.
 
-> Do not click "Open in a codespace" from that menu. It skips creating a
-> repository, and you will have nowhere to save your work.
+### 2. Turn off tracker and ad blockers for this site
 
-You now own a repository. Everything from here happens in **your** copy, not in
-your instructor's.
+**Do this first. It is the single most common way this fails, and the error
+message tells you nothing.**
 
-### 2. Start the environment
+Browser extensions that block trackers or ads will block
+`tunnels.api.visualstudio.com`, which is the service the codespace uses to reach
+your machine. When that happens the page loads, appears to connect, and then
+shows **"Oh no, it looks like you are offline!"** with `Error: Network Error`.
+Your internet is fine. An extension cancelled the request.
 
-In your new repository, click the green **Code** button, then the **Codespaces**
-tab, then **Create codespace on main**.
+Confirmed on 2026-08-29: **Norton Anti-Tracker** does this. Any similar extension
+can.
 
-The first build takes several minutes. It is installing R and about forty
-packages. You only wait this long once.
+The fix is to disable the extension for this site, or allowlist
+`tunnels.api.visualstudio.com` in its settings. You do not have to uninstall
+anything.
 
-### 3. Open RStudio
+If you want to confirm an extension is the cause, open the browser console with
+`Ctrl/Cmd + Option + J` and look for `ERR_BLOCKED_BY_CLIENT`. Chrome prints that
+code only when an extension blocks a request.
 
-**RStudio should open by itself in a new tab.** There is no password. That is
-expected, and the next section explains why.
+### 3. Start the environment
 
-Two things to know before that happens:
+In your new repository: green **Code** button, **Codespaces** tab,
+**Create codespace on main**.
 
-**You will see VS Code first, and that is normal.** GitHub always opens its own
-editor when a codespace starts. There is no way to change that. RStudio opens
-beside it, in its own tab. You can ignore the VS Code window, or keep it for the
-Terminal, which is where you run Claude Code.
+**The first build takes between half an hour and three quarters of an hour.**
+That is measured, not a guess. The machine is compiling about forty R packages
+and there is no useful progress bar. It is not stuck.
 
-**Bookmark the RStudio tab.** Its address looks like
-`https://something-8787.app.github.dev`, and it keeps working for as long as that
-codespace exists. Next time, start the codespace first, then use your bookmark.
-The bookmark alone will not wake a stopped codespace.
+Start it well before you need it. You only pay this once. Opening it again later
+takes seconds.
 
-**If RStudio does not open:**
+### 4. Sign in to Claude Code
 
-- Wait. If the build is still running, nothing is listening yet. **The first
-  build takes half an hour or more.** See "How long the first build takes" below.
-- Your browser may have blocked the pop-up. Look for a blocked-popup icon in the
-  address bar.
-- Open it by hand: find the **PORTS** tab next to the terminal at the bottom,
-  find the row labelled **RStudio IDE** on port **8787**, and click the globe
-  icon, **Open in Browser**.
-- If port 8787 is not listed at all, open the Command Palette with
-  `Ctrl/Cmd + Shift + P`, type "Rebuild", and choose
-  **Codespaces: Rebuild Container**.
+In the terminal at the bottom of the VS Code window:
 
-### How long the first build takes
+```bash
+claude
+```
 
-**Between half an hour and three quarters of an hour.** This is measured, not a
-guess, and it is the worst part of using this environment.
+Choose **Claude account with subscription**.
 
-The machine is compiling about forty R packages from source. There is no useful
-progress bar. It is not stuck.
+This flow is **verified working** in a Codespace, on 2026-08-29. Read the steps
+before you start, because one of them looks broken when it is working:
 
-Start it well before you need it. Once built, opening it again takes seconds, and
-you only pay this cost once unless you rebuild the container.
+1. Press **`c`** to copy the sign-in link.
+2. Open it in a new browser tab and sign in.
+3. **Your browser will show a code instead of sending you back.** That is normal
+   here. Claude cannot reach back into the container, so it hands you a code
+   instead.
+4. Copy that code, return to the terminal, and paste it at the prompt.
+5. **Nothing will appear on screen when you paste.** The field is hidden, like a
+   password box. It looks like the paste did not work. It did.
+6. Press **Enter**.
 
-### 4. Leave port 8787 set to Private
+If you get an error, the most likely cause is that nothing was actually pasted,
+because an empty entry gives the same error as a wrong code. Copy the code again
+and retry. If `Ctrl+V` does nothing, try `Ctrl+Shift+V`.
 
-In the PORTS tab, the **Visibility** column for port 8787 says **Private**. That
-is how it starts. **Change nothing.**
-
-Private means only you can reach it. RStudio here has no password of its own, so
-that setting is the only thing protecting it.
-
-If you set it to Public, anyone who has the link can open your RStudio without
-signing in. RStudio includes a Terminal, so that is not just someone seeing your
-plots. It is a working command line on your machine, with your files and your
-saved logins on it.
-
-If you want to show someone your work, push it to GitHub and send them that link
-instead.
+To confirm it worked, ask Claude an actual question. Do not rely on
+`claude auth status`, which can report the wrong thing inside a container.
 
 ### 5. Check that everything works
 
-In RStudio, open `smoke-test.qmd` and click **Render**.
+Open `smoke-test.qmd` and click **Preview** in the toolbar, or press
+`Ctrl/Cmd + Shift + K`.
 
-A document should appear with a plot in it. That confirms R, Quarto, RStudio and
-the graphics stack are all working. Delete the file afterwards.
+A document should appear with a plot in it. That confirms R, Quarto and the
+graphics stack are all working. Delete the file afterwards.
 
-If you prefer to check by hand, open the Terminal and run any of:
+To check by hand instead, in the terminal:
 
 ```bash
 R --version
@@ -143,32 +137,17 @@ quarto --version
 claude --version
 ```
 
-### 6. Start Claude Code
+### 6. Where your files live
 
-In the **Terminal** at the bottom of the Codespaces window, type:
+Everything is in `/workspaces/` followed by your repository name. That is what
+VS Code has open, and the same folder Claude Code reads and writes.
 
-```bash
-claude
-```
+Ask Claude to change a file and it changes in the editor. There is one copy of
+everything.
 
-The first time, it will ask you to sign in and print a URL. Open that URL in a new
-browser tab, approve the sign-in, and copy the code it gives you back into the
-terminal.
+### 7. Installing a package the course did not include
 
-You are signing in with **your own** Claude subscription. Nobody else's account is
-involved and nothing is billed to your instructor.
-
-### 7. Where your files live
-
-Everything is in `/workspaces/` followed by your repository name. That is the
-folder RStudio opens in, and the same folder Claude Code reads and writes.
-
-Edit a file in RStudio and Claude Code sees the change. Ask Claude to change a
-file and it appears in RStudio. There is one copy.
-
-### 8. Installing a package the course did not include
-
-Both of these work, in the R console:
+In the R terminal, or in a code chunk:
 
 ```r
 install.packages("somepackage")
@@ -176,16 +155,14 @@ pacman::p_load(somepackage)
 ```
 
 Packages you install are kept. They survive stopping and restarting, and they
-survive a container rebuild, because they are stored in a directory that persists.
+survive a container rebuild.
 
-### 9. Saving your work
+### 8. Saving your work
 
-Your work is not saved to GitHub until you commit and push it.
+Nothing reaches GitHub until you commit and push.
 
-In RStudio's **Git** tab: tick the files, click **Commit**, write a message,
-click **Commit**, then click **Push**.
-
-Or in the Terminal:
+In VS Code's **Source Control** panel on the left: type a message, click
+**Commit**, then **Sync Changes**. Or in the terminal:
 
 ```bash
 git add .
@@ -193,57 +170,60 @@ git commit -m "what I did"
 git push
 ```
 
+Git is already signed in as you. There is nothing to configure.
+
 Get into the habit of pushing at the end of every session.
 
-### 10. Stop the codespace when you finish
+### 9. Stop the codespace when you finish
 
-This one matters. **You are charged for time the codespace is running**, out of a
-monthly allowance, whether or not you are typing.
+**You are charged for time it is running**, out of a monthly allowance, whether
+or not you are typing.
 
 Go to [github.com/codespaces](https://github.com/codespaces), find yours, and
-choose **Stop codespace**.
+choose **Stop codespace**. It also stops itself after 30 minutes of inactivity,
+but that is 30 minutes of your allowance.
 
-It also stops itself after 30 minutes of inactivity, but 30 minutes of your
-allowance is 30 minutes.
+### 10. Coming back
 
-### 11. Coming back
+Return to [github.com/codespaces](https://github.com/codespaces) and open the
+same one. Your files, your installed packages and your Claude sign-in are all
+still there.
 
-Return to [github.com/codespaces](https://github.com/codespaces) and open the same
-one. Your files, your installed packages and your Claude sign-in are all still
-there.
+Create a **new** codespace only if you want to start clean. Each one you keep
+uses storage.
 
-Create a **new** codespace only if you want to start clean. Each one you keep uses
-storage from your allowance.
-
-### 12. If you delete the codespace
+### 11. If you delete the codespace
 
 Gone: anything you did not push, any package you installed, and your Claude
 sign-in.
 
 Kept: everything you pushed to GitHub.
 
-This is the argument for pushing often.
+That is the argument for pushing often.
 
 ## Troubleshooting
 
-**The smoke test will not render.** This is the most useful thing to report.
-Send your instructor the error message and the output of the first chunk in
-`smoke-test.qmd`.
+**"Oh no, it looks like you are offline" or `Error: Network Error`.** Almost
+always a tracker or ad blocker extension. See step 2. Norton Anti-Tracker is
+confirmed to cause it.
 
-**The build failed.** Open the build log the error links to and read the last
-twenty lines. If it says `Failed to install Node.js and npm`, that is a known
-case with a known fix; send it to your instructor.
+**The build failed, or nothing works.** Open the build log the error links to and
+read the last twenty lines. A failed build can still present as a working
+codespace with nothing installed in it, so if R is missing entirely, that is
+what happened. Send your instructor the log.
 
-**RStudio is gone after restarting.** Rebuild the container: Command Palette,
-`Ctrl/Cmd + Shift + P`, "Rebuild", **Codespaces: Rebuild Container**.
+**`smoke-test.qmd` will not render.** Send your instructor the error and the
+output of the first chunk in that file.
 
-**`claude: command not found`.** Open a fresh terminal first. If it persists,
-rebuild the container.
+**`claude: command not found`.** Open a fresh terminal. If it persists, rebuild
+the container: `Ctrl/Cmd + Shift + P`, then **Codespaces: Rebuild Container**.
+
+**Claude will not accept the login code.** See step 3. Almost always an empty
+paste rather than a wrong code.
 
 **"You have used all of your included usage."** You have hit the monthly
-allowance. You can wait for it to reset at the start of your next billing month,
-or export your work to a branch so nothing is lost. Tell your instructor either
-way, because there are other options.
+allowance. Wait for it to reset, or export your work to a branch so nothing is
+lost. Tell your instructor either way, because there are other options.
 
 ---
 
@@ -251,7 +231,7 @@ way, because there are other options.
 
 ## The three tiers
 
-This repository is the **generic base**. Students should never use it directly.
+This repository is the **generic base**. Students should not use it directly.
 
 ```
   rstudio-claude-codespace        this repo, template enabled
@@ -263,56 +243,63 @@ This repository is the **generic base**. Students should never use it directly.
         students                  one repository each
 ```
 
-Only three things differ between the base and a course copy: the **R package
-list** in `devcontainer.json`, the **smoke test**, and the **course name** at the
-top of this README. Everything else is identical.
+Only three things differ between base and course copy: the **R package list** in
+`devcontainer.json`, the **smoke test**, and the **course name** in this README.
 
 ## Setting up a course
 
-1. From this repository, click **Use this template** and create
-   `<course>-codespace` under your own account.
+1. From this repository, **Use this template** to create `<course>-codespace`
+   under your own account.
 2. Edit the `packages` list in `.devcontainer/devcontainer.json`.
 3. Adjust `smoke-test.qmd` if you want it to show something recognisable.
-4. Replace the banner at the top of this README with your course's name.
+4. Replace the banner at the top of this README.
 5. **Settings > General > tick "Template repository".** A repository created from
-   a template is not itself a template until you do this. Students cannot
-   generate from it otherwise.
+   a template is not itself a template until you do this. It can also be set with
+   `gh api -X PATCH repos/OWNER/REPO -F is_template=true`.
 6. Create one throwaway repository from the course copy, build a codespace, and
-   confirm it works before you hand out the link.
+   confirm it works before handing out the link.
 
-Do not skip step 6 on the grounds that the base was tested. The package list is
-what changed, and the package list is what fails.
+Do not skip step 6. The package list is what changed, and the package list is
+what fails.
+
+## Why there is no RStudio
+
+Removed 2026-08-29 after five builds. RStudio Server was the source of every
+failure: the Feature does not start `rserver` and its own published startup
+example (`postAttachCommand`) does not work in Codespaces; port 8787 forwarding
+produced a malformed preview tile; single-user mode runs `auth-none=1`, so a
+student who set the port to Public would publish a shell; the RStudio Git pane
+cannot see the Codespaces GitHub credentials without patching `~/.Renviron`; and
+Codespaces does not count RStudio traffic as activity, so sessions idle out
+mid-class.
+
+VS Code has none of those problems, and Claude Code runs in its terminal, which
+is where the work actually happens.
 
 ## Updating
 
 Repositories created from a template have **unrelated histories**. Nothing
-propagates:
-
-- A change here does not reach your course copies. Reapply it.
-- A change to a course copy does not reach students who already generated from
-  it.
-
-That is deliberate. A student's environment should not change under them
-mid-semester. If a fix is urgent, publish the specific line and ask students to
-edit it and rebuild.
+propagates: a change here does not reach your course copies, and a change to a
+course copy does not reach students who already generated from it. That is
+deliberate. A student's environment should not change under them mid-semester.
 
 ## What controls what
 
 | File | Controls |
 |---|---|
-| `.devcontainer/devcontainer.json` | every piece of installed software, port forwarding, startup, persistence |
+| `.devcontainer/devcontainer.json` | all installed software, extensions, persistence |
 | `smoke-test.qmd` | the student's first-run confirmation |
 | `.gitignore` | what students do not commit by accident |
 
-There is no Dockerfile and there should not be one. Everything is a published
-dev container Feature.
+No Dockerfile, and there should not be one. Everything is a published dev
+container Feature.
 
 ## Adding R packages
 
-Edit the `packages` string in the `r-packages` Feature block. Comma separated, no
+Edit the `packages` string in the `r-packages` Feature. Comma separated, no
 spaces.
 
-To regenerate the list from a course's actual materials rather than guessing it:
+To regenerate the list from a course's actual materials rather than guessing:
 
 ```bash
 B=<path to the course textbook or materials repo>
@@ -326,67 +313,54 @@ B=<path to the course textbook or materials repo>
   | grep -vE '^(stats|tools|datasets|utils|methods|graphics|grDevices|base|parallel|compiler|grid|splines|stats4|tcltk)$'
 ```
 
-Run this before each term. It over-reports slightly, since any word followed by
-`::` is captured. Over-reporting is the right direction: a first version of this
-list built from a narrower search missed half the packages and would have shipped
-a broken environment.
+Run it before each term. It over-reports slightly, which is the right direction:
+an earlier, narrower search missed half the packages and shipped a broken
+environment.
+
+**Two packages must stay out.** `MASS` ships with R and makes pak fail with
+`dependency conflict`. `FeatureHashing` was archived on CRAN on 2025-01-19 and
+cannot be installed anywhere.
+
+**`languageserver` must stay in.** The `REditorSupport.r` extension requires it.
 
 ## Adding Linux packages
 
 Add to the `packages` option of the `apt-packages` Feature. Most system
-dependencies are handled automatically, because `r-packages` runs with
-`installSystemRequirements` on. `libmagick++-dev` is listed explicitly because
-`magick` fails with a compiler error rather than a clear message.
+dependencies are handled automatically because `r-packages` runs with
+`installSystemRequirements`. `gfortran`, `libblas-dev` and `liblapack-dev` are
+listed explicitly because the default image has no Fortran toolchain, and R
+packages carrying Fortran fail to link without them.
 
-## Updating the software
+## Build time
 
-| Component | How |
-|---|---|
-| R | installed as latest by `r-apt`; rebuild to pick up a new release |
-| Quarto | same, via `quarto-cli` |
-| Claude Code | auto-updates itself inside the container |
-| Node | installed by the Claude Code Feature |
-| R packages | rebuild reinstalls them at current versions |
+**30 to 45 minutes**, measured across three successful builds of identical
+configuration. Every package compiles from source.
 
-Freeze this repository once a term starts. Students who generated earlier keep
-what they have, so the only thing a mid-term change affects is a student who
-rebuilds.
+The container itself takes 85 seconds. All of the rest is R packages.
+
+Two ways to fix this, neither yet done:
+
+- **Codespaces prebuilds.** Creation drops to about two minutes. Costs you
+  Actions minutes and prebuild storage.
+- **r2u binaries.** The `r-apt` Feature already configures r2u as an apt source
+  and we bypass it, because `pak` installs from CRAN source. Setting
+  `installBspm: true` would likely make installs binary and cut the build to
+  minutes. Untested.
 
 ## Storage and compute
 
-Storage of the container itself is **free**, because there is no `image` or
-`build` key and GitHub does not bill containers built from its default image.
-Confirm any codespace took that path:
+Container storage is **free**, because there is no `image` or `build` key and
+GitHub does not bill containers built from its default image. Confirm with:
 
 ```bash
 devcontainer-info      # look for "Definition ID: universal"
 ```
 
-What students are billed for is their own files, and compute time while a
-codespace runs. Checking usage inside a codespace:
+Measured on a real build: 18 GB on disk, 2.5 MB billable. Students are billed for
+their own files and for compute while a codespace runs.
 
-```bash
-df -h /
-du -sh /workspaces
-du -x -h -d 3 / 2>/dev/null | sort -rh | head -20
-```
+Compute is the tighter constraint. On a 2-core machine an hour of use consumes
+two hours of the monthly figure. Tell students to stop codespaces.
 
-Measured disk usage and billable storage are **different numbers**. The first
-includes the whole container; the second does not. Only the student's own billing
-page shows the second.
-
-Compute is the tighter constraint. On a 2-core machine, an hour of use consumes
-two hours of the monthly figure. Tell students to stop codespaces, and mean it.
-
-**Prebuilds are off and should stay off.** They run as GitHub Actions, consume
-Actions minutes, and bill storage, all to the repository owner, which is you.
-They would not speed up student codespaces anyway, because students build from
-their own copies.
-
-## Security
-
-RStudio Server runs with `auth-none=1` in single-user mode. It has no login. The
-only protection is port 8787 remaining **Private**, which is the default.
-
-A student who sets it to Public exposes a shell. The student section says so in
-plain language. Say it again in class.
+**Prebuilds are off.** They run as GitHub Actions, consume Actions minutes, and
+bill storage, all to the repository owner.
