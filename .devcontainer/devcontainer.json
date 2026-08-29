@@ -1,5 +1,5 @@
 {
-	"name": "R, RStudio Server and Claude Code",
+	"name": "R, Quarto and Claude Code",
 
 	// There is deliberately no "image" and no "build" key.
 	//
@@ -21,11 +21,6 @@
 		//   /usr/bin/ld: cannot find -lgfortran: No such file or directory
 		//   ERROR: compilation failed for package 'fracdiff'
 		//
-		// Any R package carrying Fortran fails to link without these. Rocker
-		// images include them, which is the hidden cost of preferring the
-		// default image for its free storage. Three packages of apt is a
-		// cheaper price than a billed container.
-		//
 		// libmagick++-dev is here for the same class of reason: magick fails
 		// with a compiler error rather than a readable one.
 		"ghcr.io/rocker-org/devcontainer-features/apt-packages:1": {
@@ -37,11 +32,6 @@
 			"installRMarkdown": true
 		},
 
-		// singleUser defaults to true, which writes /etc/rstudio/rserver.conf
-		// with server-user set and auth-none=1. RStudio therefore has NO login
-		// of its own. What protects it is port 8787 staying Private. See README.
-		"ghcr.io/rocker-org/devcontainer-features/rstudio-server:0": {},
-
 		// installTinyTex stays off. It is only needed for PDF output and costs
 		// build time on every codespace. Set it to true if a course adds a PDF
 		// assignment.
@@ -51,6 +41,10 @@
 		// command that regenerates it is in the README, under "Adding R
 		// packages". installSystemRequirements lets pak resolve system
 		// dependencies rather than us guessing them.
+		//
+		// languageserver is NOT from the textbook. The REditorSupport.r VS Code
+		// extension requires it; without it the extension degrades on first
+		// open.
 		//
 		// Two packages the textbook uses are deliberately NOT here, both
 		// confirmed against a real failed build on 2026-08-28:
@@ -66,7 +60,7 @@
 		//                   a student's own laptop. The textbook needs to stop
 		//                   using it.
 		"ghcr.io/rocker-org/devcontainer-features/r-packages:1": {
-			"packages": "tidyverse,quarto,knitr,rmarkdown,here,janitor,scales,patchwork,flextable,gt,AER,agridat,AmesHousing,broom,car,caret,data.table,DescTools,gridExtra,huxtable,ISLR2,jtools,Lahman,lmtest,magick,nycflights13,openxlsx,pacman,plotly,pROC,psych,readxl,reshape,sandwich,writexl",
+			"packages": "languageserver,tidyverse,quarto,knitr,rmarkdown,here,janitor,scales,patchwork,flextable,gt,AER,agridat,AmesHousing,broom,car,caret,data.table,DescTools,gridExtra,huxtable,ISLR2,jtools,Lahman,lmtest,magick,nycflights13,openxlsx,pacman,plotly,pROC,psych,readxl,reshape,sandwich,writexl",
 			"installSystemRequirements": true
 		},
 
@@ -76,19 +70,23 @@
 		"ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
 	},
 
-	"forwardPorts": [8787],
-
-	// onAutoForward "openBrowser" opens RStudio in its own tab as soon as the
-	// port is forwarded, so a student does not have to find the Ports panel.
+	// RStudio Server was removed 2026-08-29. It was the source of every failure
+	// in the first five builds: rserver not starting, the Feature's own
+	// published startup example not working in Codespaces, the malformed
+	// preview tile, port 8787 forwarding, the auth-none public-port shell risk,
+	// missing git credentials in the RStudio Git pane, and an idle timeout that
+	// does not count RStudio traffic as activity.
 	//
-	// This does NOT replace VS Code. Codespaces always brings up its editor
-	// front end and there is no setting that makes RStudio the editor. The
-	// student sees VS Code appear and then RStudio open beside it. Telling them
-	// to bookmark the RStudio tab is the rest of the answer.
-	"portsAttributes": {
-		"8787": {
-			"label": "RStudio IDE",
-			"onAutoForward": "openBrowser"
+	// Students work in VS Code, which is what Codespaces opens anyway, with
+	// Claude Code in its terminal. These two extensions are the R and Quarto
+	// support. They install client-side, so a wrong identifier cannot fail the
+	// container build.
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"REditorSupport.r",
+				"quarto.quarto"
+			]
 		}
 	},
 
@@ -104,20 +102,6 @@
 	},
 
 	"postCreateCommand": "mkdir -p /workspaces/.claude-config /workspaces/.R-library",
-
-	// The rstudio-server Feature's own README publishes this as
-	// "postAttachCommand": {"rstudio-start": "rserver"}. That was tried first
-	// and does not work here: postAttachCommand only fires when a client
-	// attaches, so on a real build RStudio was not running and nothing was
-	// listening on 8787.
-	//
-	// postStartCommand runs on every container start: create, restart and
-	// rebuild alike. `rstudio-server start` is the service wrapper, which
-	// returns immediately rather than holding the terminal, so it cannot stall
-	// startup the way a foreground `rserver` could.
-	//
-	// Verified live 2026-08-28: exits 0, binds 8787, HTTP 302.
-	"postStartCommand": "sudo rstudio-server start",
 
 	// A minimum, not a request. Stating more would silently push students onto
 	// a 4-core machine, which burns their compute allowance twice as fast.
